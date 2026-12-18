@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Local Law Explorer — a free, non-commercial static site that turns the open
 **LOCUS-v1** local-ordinance corpus into plain, readable city/county law for
-ordinary people. Live at https://locallaw.nick-berk.com. The **homepage** leads with
+ordinary people. Live at https://locallaw.nickberk.com. The **homepage** leads with
 **"find your town"** (`FindMyTown`) as the hero — the core job-to-be-done is
 "what are the local laws where I live?" — the finder sits **at the top**
 (headline "Know your local laws." + `FindMyTown`), so the interactive action is
@@ -335,7 +335,7 @@ The search-first picker no longer buckets on `size`; it orders by law count
 ## Deploy & CI
 
 - Hosting: Cloudflare Pages project **`locallaw`** (account "Berk Labs"),
-  production branch **`main`** → canonical custom domain `locallaw.nick-berk.com`
+  production branch **`main`** → canonical custom domain `locallaw.nickberk.com`
   (served on top of the Pages project URL `locallaw.pages.dev`).
 - **Native Cloudflare Pages Git integration** — every push to `main` triggers a
   build + deploy; PRs get preview URLs. No GitHub Actions, no API token.
@@ -358,7 +358,7 @@ The search-first picker no longer buckets on `size`; it orders by law count
   r2-cors.json` (wrangler OAuth, no token needed). A missing origin looks like
   "Could not load this jurisdiction's data" on *every* place (the per-jurisdiction
   fetch is CORS-blocked) while the HTML loads fine. Current origins: `locallaw.pages.dev`
-  + `*.locallaw.pages.dev` (preview deploys) + `locallaw.nick-berk.com` +
+  + `*.locallaw.pages.dev` (preview deploys) + `locallaw.nick-berk.com` + `locallaw.nickberk.com` +
   `locallaw.nickberkconsulting.com` + localhost. Bulk upload with
   `aws s3 sync data-build/ s3://locallaw-data/data/ --endpoint-url
   https://<account>.r2.cloudflarestorage.com` (wrangler has no bulk sync). The R2
